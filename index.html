@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularz Zgłoszeniowy - Współprowadzący YouTube | Oscarro Art</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border: 3px solid #FF6B4A;
+            border-radius: 15px;
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #FF6B4A;
+        }
+        
+        .logo {
+            color: #FF6B4A;
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #FF6B4A;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .intro {
+            background: rgba(255, 107, 74, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #FF6B4A;
+        }
+        
+        .intro p {
+            margin-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .required {
+            color: #FF6B4A;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #2a2a2a;
+            border: 2px solid #444;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #FF6B4A;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #444;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .checkbox-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #FF6B4A;
+        }
+        
+        .checkbox-item label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        
+        .hint {
+            font-size: 13px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        .section-title {
+            color: #FF6B4A;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 35px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #333;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-item label {
+            font-weight: normal;
+        }
+        
+        .submit-btn {
+            background: #FF6B4A;
+            color: #000;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+        
+        .submit-btn:hover {
+            background: #ff8566;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 74, 0.3);
+        }
+        
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #333;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">OSCARRO ART</div>
+            <h1>Formularz Zgłoszeniowy</h1>
+            <div class="subtitle">Współprowadzący YouTube</div>
+        </div>
+        
+        <div class="intro">
+            <p><strong>Cześć!</strong></p>
+            <p>Szukam osoby, która będzie regularnie nagrywać ze mną luźny, rozrywkowy program na YouTube. Jeśli jesteś naturalny przed kamerą, masz poczucie humoru i chcesz spróbować czegoś nowego - wypełnij formularz poniżej!</p>
+        </div>
+        
+        <form id="castingForm" action="https://formspree.io/f/mdkvavly" method="POST">
+            <div class="section-title">📋 Informacje podstawowe</div>
+            
+            <div class="form-group">
+                <label>Imię i nazwisko <span class="required">*</span></label>
+                <input type="text" name="fullName" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Telefon <span class="required">*</span></label>
+                <input type="tel" name="phone" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Wiek <span class="required">*</span></label>
+                <input type="number" name="age" min="18" max="99" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Miasto zamieszkania <span class="required">*</span></label>
+                <input type="text" name="city" required>
+                <div class="hint">Najlepiej Rotterdam lub okolice</div>
+            </div>
+            
+            <div class="section-title">🎬 Doświadczenie i umiejętności</div>
+            
+            <div class="form-group">
+                <label>Czy masz doświadczenie przed kamerą?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="exp-yes" name="cameraExperience" value="Tak">
+                        <label for="exp-yes">Tak</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="exp-no" name="cameraExperience" value="Nie">
+                        <label for="exp-no">Nie</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="exp-little" name="cameraExperience" value="Trochę">
+                        <label for="exp-little">Trochę</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Jeśli tak, opisz krótko swoje doświadczenie</label>
+                <textarea name="experienceDetails" placeholder="Np. nagrywałem/am TikToki, występowałem w teatrze, prowadziłem eventy..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Czy potrafisz obrabiać wideo? <span style="color: #FF6B4A;">(na plus!)</span></label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="davinci" name="videoSkills" value="DaVinci Resolve">
+                        <label for="davinci">DaVinci Resolve</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="finalcut" name="videoSkills" value="Final Cut Pro">
+                        <label for="finalcut">Final Cut Pro</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="premiere" name="videoSkills" value="Adobe Premiere">
+                        <label for="premiere">Adobe Premiere</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="capcut" name="videoSkills" value="CapCut">
+                        <label for="capcut">CapCut</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="other-video" name="videoSkills" value="Inne">
+                        <label for="other-video">Inne (podaj w uwagach)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="no-video" name="videoSkills" value="Nie umiem">
+                        <label for="no-video">Nie umiem (i spoko!)</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Link do profilu social media lub portfolio</label>
+                <input type="url" name="socialMedia" placeholder="Instagram, TikTok, YouTube...">
+                <div class="hint">Opcjonalnie - jeśli masz przykłady swojej obecności w social media</div>
+            </div>
+            
+            <div class="section-title">💡 Twoje pomysły i wizja</div>
+            
+            <div class="form-group">
+                <label>Dlaczego chcesz być współprowadzącym? <span class="required">*</span></label>
+                <textarea name="motivation" required placeholder="Co Cię kręci w tym projekcie?"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Jakie tematy lub formaty programu byłyby dla Ciebie interesujące?</label>
+                <textarea name="ideas" placeholder="Np. testowanie holenderskich przekąsek, porównywanie polskich vs holenderskich produktów, rankingi dziwnych rzeczy..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Opisz pomysł na pierwszy odcinek, który chciałbyś nagrać</label>
+                <textarea name="firstEpisodeIdea" placeholder="Bądź konkretny - co byśmy testowali, jaki byłby przebieg, czym by się to skończyło?"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Jakie kanały YouTube inspirują Cię najbardziej? <span class="required">*</span></label>
+                <textarea name="youtubeInspiration" required placeholder="Np. Good Mythical Morning, Pobite Gary, Mniej Więcej... Możesz napisać też dlaczego."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Opisz siebie w trzech słowach</label>
+                <input type="text" name="threeWords" placeholder="Np. spontaniczny, zabawny, kreatywny...">
+            </div>
+            
+            <div class="form-group">
+                <label>Co sprawia, że jesteś zabawny/zabawna?</label>
+                <textarea name="humor" placeholder="Opowiedz jakąś śmieszną sytuację z Twojego życia lub opisz swój styl humoru"></textarea>
+            </div>
+            
+            <div class="section-title">📱 Social Media i Marketing</div>
+            
+            <div class="form-group">
+                <label>Jakie platformy social media prowadzisz/znasz najlepiej? <span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="ig" name="socialPlatforms" value="Instagram">
+                        <label for="ig">Instagram</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="tt" name="socialPlatforms" value="TikTok">
+                        <label for="tt">TikTok</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="yt" name="socialPlatforms" value="YouTube">
+                        <label for="yt">YouTube</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="fb" name="socialPlatforms" value="Facebook">
+                        <label for="fb">Facebook</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="x" name="socialPlatforms" value="X (Twitter)">
+                        <label for="x">X (Twitter)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="linkedin" name="socialPlatforms" value="LinkedIn">
+                        <label for="linkedin">LinkedIn</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Czy masz doświadczenie w prowadzeniu social media? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="sm-pro" name="smExperience" value="Tak, profesjonalnie" required>
+                        <label for="sm-pro">Tak, profesjonalnie</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="sm-hobby" name="smExperience" value="Tak, hobbystycznie" required>
+                        <label for="sm-hobby">Tak, hobbystycznie</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="sm-own" name="smExperience" value="Tylko swoje konta" required>
+                        <label for="sm-own">Tylko swoje konta</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="sm-no" name="smExperience" value="Nie" required>
+                        <label for="sm-no">Nie</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Opisz swoje doświadczenie w social media / marketingu</label>
+                <textarea name="smDetails" placeholder="Jakie konta prowadziłeś, jakie wyniki osiągnąłeś, co planujesz dla tego projektu..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Ile czasu tygodniowo możesz poświęcić na social media projektu? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="time-2" name="smTimeWeekly" value="2-5 godzin" required>
+                        <label for="time-2">2-5 godzin</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="time-5" name="smTimeWeekly" value="5-10 godzin" required>
+                        <label for="time-5">5-10 godzin</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="time-10" name="smTimeWeekly" value="10+ godzin" required>
+                        <label for="time-10">10+ godzin</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="time-flex" name="smTimeWeekly" value="Elastycznie" required>
+                        <label for="time-flex">Elastycznie</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Jak widzisz strategię promocji tego kanału? <span class="required">*</span></label>
+                <textarea name="marketingStrategy" required placeholder="Shorty, clips, posty na Instagramie, TikToki, współpraca z innymi twórcami? Opisz swoje pomysły na rozwój kanału."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Czy umiesz tworzyć grafiki/thumbnails?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="design-yes" name="designSkills" value="Tak">
+                        <label for="design-yes">Tak</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="design-basic" name="designSkills" value="Podstawowo">
+                        <label for="design-basic">Podstawowo</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="design-no" name="designSkills" value="Nie">
+                        <label for="design-no">Nie</label>
+                    </div>
+                </div>
+                <div class="hint">Canva, Photoshop, Figma itp.</div>
+            </div>
+            
+            <div class="section-title">⏰ Dostępność</div>
+            
+            <div class="form-group">
+                <label>Jak często możesz nagrywać? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="freq-week" name="availability" value="Raz w tygodniu" required>
+                        <label for="freq-week">Raz w tygodniu</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="freq-2weeks" name="availability" value="Co 2 tygodnie" required>
+                        <label for="freq-2weeks">Co 2 tygodnie</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="freq-month" name="availability" value="Raz w miesiącu" required>
+                        <label for="freq-month">Raz w miesiącu</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="freq-flexible" name="availability" value="Elastycznie" required>
+                        <label for="freq-flexible">Elastycznie</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Preferowane dni/godziny nagrań</label>
+                <textarea name="preferredTimes" placeholder="Np. weekendy po południu, wieczory w tygodniu..."></textarea>
+            </div>
+            
+            <div class="section-title">🎯 Osobowość i kompatybilność</div>
+            
+            <div class="form-group">
+                <label>Jak reagujesz na nieprzewidziane sytuacje przed kamerą? <span class="required">*</span></label>
+                <textarea name="improvisation" required placeholder="Opisz jak sobie radzisz z improwizacją, niespodziankami, gdy coś idzie nie po planie..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Co jest dla Ciebie ważne we współpracy? <span class="required">*</span></label>
+                <textarea name="workValues" required placeholder="Komunikacja? Kreatywność? Punktualność? Opisz co cenisz w pracy z innymi."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Jak długo mieszkasz w Holandii?</label>
+                <input type="text" name="timeInNL" placeholder="Np. 2 lata, od urodzenia...">
+            </div>
+            
+            <div class="form-group">
+                <label>Jaki jest Twój poziom znajomości języka holenderskiego?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="nl-native" name="dutchLevel" value="Native/C2">
+                        <label for="nl-native">Native/Bardzo dobry</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="nl-good" name="dutchLevel" value="Dobry (B2/C1)">
+                        <label for="nl-good">Dobry (B2/C1)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="nl-basic" name="dutchLevel" value="Podstawowy (A1/B1)">
+                        <label for="nl-basic">Podstawowy (A1/B1)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="nl-none" name="dutchLevel" value="Nie znam">
+                        <label for="nl-none">Nie znam</label>
+                    </div>
+                </div>
+                <div class="hint">Może być przydatne przy testowaniu holenderskich produktów</div>
+            </div>
+            
+            <div class="form-group">
+                <label>Czy masz jakieś alergie pokarmowe lub ograniczenia dietetyczne?</label>
+                <textarea name="dietaryRestrictions" placeholder="Ważne przy testowaniu jedzenia!"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Co Cię wkurza? / Z czym masz problem?</label>
+                <textarea name="petPeeves" placeholder="Bądź szczery - lepiej wiedzieć od razu co może być problemem w współpracy"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Dlaczego akurat Ty? Co wyróżnia Cię na tle innych kandydatów? <span class="required">*</span></label>
+                <textarea name="whyYou" required placeholder="To Twoja szansa żeby się sprzedać! Co oferujesz unikalnego?"></textarea>
+            </div>
+            
+            <div class="section-title">🎥 Materiały przykładowe</div>
+            
+            <div class="form-group">
+                <label>Link do video gdzie jesteś przed kamerą</label>
+                <input type="url" name="videoSample" placeholder="YouTube, TikTok, Instagram - najlepiej coś gdzie mówisz/reagujesz">
+                <div class="hint">To bardzo pomoże! Nie musi być profesjonalne, może być selfie-video z telefonu</div>
+            </div>
+            
+            <div class="form-group">
+                <label>Link do przykładów Twojej pracy w social media</label>
+                <input type="url" name="smPortfolio" placeholder="Link do konta które prowadziłeś lub własnego profilu">
+            </div>
+            
+            <div class="section-title">✍️ Dodatkowe informacje</div>
+            
+            <div class="form-group">
+                <label>Rozumiesz, że przez pierwsze miesiące (prawdopodobnie 6+) nie będzie żadnych przychodów? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="understand-yes" name="understandNoIncome" value="Tak, rozumiem" required>
+                        <label for="understand-yes">Tak, rozumiem i akceptuję</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="understand-maybe" name="understandNoIncome" value="Muszę pomyśleć" required>
+                        <label for="understand-maybe">Muszę jeszcze pomyśleć</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="understand-no" name="understandNoIncome" value="Szukam szybszych przychodów" required>
+                        <label for="understand-no">Szukam czegoś z szybszymi przychodami</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Co najbardziej interesuje Cię w tym projekcie? <span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="int-fun" name="projectInterests" value="Zabawa">
+                        <label for="int-fun">Zabawa i nowe doświadczenie</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="int-portfolio" name="projectInterests" value="Portfolio">
+                        <label for="int-portfolio">Portfolio i rozwój umiejętności</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="int-income" name="projectInterests" value="Przychód">
+                        <label for="int-income">Potencjalny przychód w przyszłości</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="int-community" name="projectInterests" value="Community">
+                        <label for="int-community">Budowanie community</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="int-creative" name="projectInterests" value="Kreatywność">
+                        <label for="int-creative">Kreatywna praca</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Kiedy jesteś gotowy/gotowa zacząć?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="start-now" name="startDate" value="Od zaraz">
+                        <label for="start-now">Od zaraz</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="start-month" name="startDate" value="W ciągu miesiąca">
+                        <label for="start-month">W ciągu miesiąca</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="start-later" name="startDate" value="Później">
+                        <label for="start-later">Później (podaj kiedy)</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Czy jest coś, o czym powinienem wiedzieć?</label>
+                <textarea name="additionalInfo" placeholder="Dodatkowe uwagi, pytania, informacje..."></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Wyślij zgłoszenie</button>
+        </form>
+        
+        <div class="footer-note">
+            Po wysłaniu formularza skontaktuję się z Tobą w ciągu kilku dni.<br>
+            Możliwe, że umówimy się na kawę i pogadamy o szczegółach! ☕<br><br>
+            <strong style="color: #FF6B4A;">www.oscarroart.com</strong>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('castingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const form = this;
+            const submitBtn = form.querySelector('.submit-btn');
+            const originalBtnText = submitBtn.textContent;
+            
+            // Disable button and show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Wysyłam...';
+            
+            try {
+                // Przygotuj dane - zbierz wszystkie checkboxy do jednego pola tekstowego
+                const formData = new FormData(form);
+                
+                // Zbierz checkboxy jako teksty
+                const videoSkills = [];
+                document.querySelectorAll('input[name="videoSkills"]:checked').forEach(cb => {
+                    videoSkills.push(cb.value);
+                });
+                formData.delete('videoSkills');
+                formData.append('videoSkills', videoSkills.join(', ') || 'Nie zaznaczono');
+                
+                const socialPlatforms = [];
+                document.querySelectorAll('input[name="socialPlatforms"]:checked').forEach(cb => {
+                    socialPlatforms.push(cb.value);
+                });
+                formData.delete('socialPlatforms');
+                formData.append('socialPlatforms', socialPlatforms.join(', ') || 'Nie zaznaczono');
+                
+                const projectInterests = [];
+                document.querySelectorAll('input[name="projectInterests"]:checked').forEach(cb => {
+                    projectInterests.push(cb.value);
+                });
+                formData.delete('projectInterests');
+                formData.append('projectInterests', projectInterests.join(', ') || 'Nie zaznaczono');
+                
+                // Wyślij do Formspree
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    alert('🎉 Dziękuję za zgłoszenie!\n\nTwoja aplikacja została wysłana pomyślnie.\nSkontaktuję się z Tobą wkrótce!');
+                    form.reset();
+                } else {
+                    throw new Error('Błąd wysyłania formularza');
+                }
+            } catch (error) {
+                alert('❌ Ups! Coś poszło nie tak.\n\nSpróbuj ponownie lub napisz bezpośrednio na: info@oscarroart.com');
+                console.error('Error:', error);
+            } finally {
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }
+        });
+    </script>
+</body>
+</html>
